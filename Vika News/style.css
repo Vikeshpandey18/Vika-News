@@ -1,0 +1,77 @@
+
+/* Base Theme */
+body {
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+.font-display {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Glassmorphism */
+.glass-card {
+    background: rgba(15, 15, 15, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #222;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #e11d48;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+/* Animations */
+@keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.animate-ticker {
+    display: flex;
+    animation: ticker 40s linear infinite;
+    width: max-content;
+}
+
+/* News Card Specifics */
+.news-card-img {
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.news-card:hover .news-card-img {
+    transform: scale(1.05);
+}
+
+/* Article Modal Transitions */
+#article-modal {
+    transition: opacity 0.3s ease;
+}
+
+/* Layout Utilities */
+.aspect-video-news {
+    aspect-ratio: 16 / 9;
+}
+
+/* Typography Extensions */
+.tracking-ultra {
+    letter-spacing: 0.4em;
+}

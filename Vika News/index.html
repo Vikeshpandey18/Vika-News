@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vika News | Global & Indian Intelligence Network</title>
+    <meta name="description" content="Vika News: The world's premier neural-grounded archival news network. Specialized in Global Crime, War, History, and Sports.">
+    
+    <!-- External Resources -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- App Config for script.js -->
+    <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-[#050505] text-[#f0f0f0] selection:bg-rose-500/30">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 glass-card px-4 md:px-8 py-4 flex flex-col md:flex-row justify-between items-center gap-4 border-b border-white/10">
+        <div class="flex items-center gap-3 cursor-pointer" onclick="window.location.reload()">
+            <div class="w-10 h-10 bg-rose-600 rounded-sm rotate-45 flex items-center justify-center">
+                <span class="text-white font-display font-bold text-xl -rotate-45">V</span>
+            </div>
+            <div>
+                <h1 class="text-2xl font-bold tracking-tighter font-display text-white">VIKA <span class="text-rose-600 italic">NEWS</span></h1>
+                <p class="text-[8px] uppercase tracking-[0.4em] text-neutral-500 -mt-1">Global Intelligence Network</p>
+            </div>
+        </div>
+        
+        <div id="category-nav" class="flex items-center gap-2 overflow-x-auto w-full md:w-auto no-scrollbar pb-2 md:pb-0">
+            <!-- Navigation categories injected by script.js -->
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-12 pb-20 px-6 border-b border-white/5">
+        <div class="absolute inset-0 z-0 opacity-20 overflow-hidden pointer-events-none">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-rose-600/10 blur-[100px] rounded-full"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto relative z-10 text-center">
+            <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-rose-600/10 border border-rose-600/20 text-[10px] font-bold tracking-[0.3em] uppercase mb-8 text-rose-500 animate-pulse">
+                Live Intelligence Stream
+            </div>
+            
+            <h2 id="hero-title" class="text-5xl md:text-8xl font-bold font-display mb-8 tracking-tighter leading-none text-white">
+                THE <span class="text-rose-600 italic">FRONT</span> PAGE
+            </h2>
+
+            <div class="w-full max-w-3xl mx-auto relative">
+                <input 
+                    type="text" 
+                    id="global-search"
+                    placeholder="Search Vika Archives..." 
+                    class="w-full bg-neutral-900/50 border border-white/10 rounded-xl py-6 px-8 focus:outline-none focus:ring-1 focus:ring-rose-600 transition-all text-white text-xl placeholder:text-neutral-700"
+                />
+            </div>
+
+            <!-- Sub-categories for Crime -->
+            <div id="crime-subnav" class="hidden flex-wrap justify-center gap-2 mt-8">
+                <!-- Crime subcategories injected by script.js -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 mt-12 mb-32">
+        <div class="flex items-center justify-between mb-10 pb-4 border-b border-white/10">
+            <h3 id="section-title" class="text-xl font-bold font-display uppercase tracking-widest">Latest Intelligence</h3>
+            <div class="hidden md:flex items-center gap-4 text-[10px] font-bold text-neutral-500 tracking-widest uppercase">
+                <span>South Asia Desk</span>
+                <span class="w-1 h-1 bg-rose-600 rounded-full"></span>
+                <span>Verified Reports</span>
+            </div>
+        </div>
+
+        <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- News cards injected by script.js -->
+        </div>
+
+        <!-- Loader -->
+        <div id="loader" class="hidden py-32 flex flex-col items-center justify-center gap-4">
+            <div class="w-12 h-12 border-4 border-rose-600/20 border-t-rose-600 rounded-full animate-spin"></div>
+            <p class="text-neutral-500 text-xs uppercase tracking-widest font-bold">Accessing Press Archives...</p>
+        </div>
+    </main>
+
+    <!-- News Ticker -->
+    <div class="fixed bottom-0 left-0 w-full bg-black border-t border-rose-600/30 py-2.5 z-[90]">
+        <div class="flex items-center">
+            <div class="bg-rose-600 px-6 py-1 text-white font-black text-[10px] uppercase tracking-widest skew-x-[-20deg] ml-[-10px] z-10 relative">
+                <span class="skew-x-[20deg] block">BREAKING</span>
+            </div>
+            <div class="overflow-hidden whitespace-nowrap flex-grow">
+                <div class="flex gap-20 animate-ticker">
+                    <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-400 flex items-center gap-8">
+                        <span>VIKA NEWS: GLOBAL CRIME DIVISION INVESTIGATING MAJOR TECH FRAUD</span>
+                        <span class="w-1 h-1 bg-rose-600 rounded-full"></span>
+                        <span>CRICKET: INDIA SECURES DOMINANT VICTORY IN RECENT SERIES</span>
+                        <span class="w-1 h-1 bg-rose-600 rounded-full"></span>
+                        <span>HISTORICAL ARCHIVES: NEW FINDINGS IN HARAPPAN CIVILIZATION SITES</span>
+                        <span class="w-1 h-1 bg-rose-600 rounded-full"></span>
+                        <span>WAR ROOM: GEOPOLITICAL TENSIONS RISE IN NORTHERN SECTOR</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Article Overlay Modal -->
+    <div id="article-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8">
+        <div class="absolute inset-0 bg-black/95 backdrop-blur-xl" onclick="closeModal()"></div>
+        <div class="relative glass-card w-full max-w-5xl h-[90vh] flex flex-col rounded-2xl overflow-hidden shadow-2xl border-white/20">
+            <div class="p-6 border-b border-white/10 flex justify-between items-center">
+                <div id="modal-header"></div>
+                <button onclick="closeModal()" class="p-2 hover:bg-white/10 rounded-full">✕</button>
+            </div>
+            <div id="modal-content" class="flex-grow overflow-y-auto p-6 md:p-10 scrollbar-thin">
+                <!-- Detailed content injected by script.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="max-w-7xl mx-auto px-6 mt-40 pb-20 border-t border-white/10 pt-20">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="md:col-span-2">
+                <h1 class="text-3xl font-display font-bold text-white mb-6">VIKA <span class="text-rose-600">NEWS</span></h1>
+                <p class="text-neutral-500 text-sm max-w-md leading-relaxed">
+                    The world's premier neural-grounded archival news network. Specialized in high-frequency intelligence reporting across South Asia and the Global West.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-[10px] font-black uppercase tracking-[0.4em] text-white mb-6">DIVISIONS</h4>
+                <ul class="text-xs font-bold text-neutral-500 space-y-3 uppercase tracking-widest">
+                    <li class="hover:text-rose-600 cursor-pointer transition-colors">India National Desk</li>
+                    <li class="hover:text-rose-600 cursor-pointer transition-colors">Global Crime</li>
+                    <li class="hover:text-rose-600 cursor-pointer transition-colors">Tactical Sports</li>
+                    <li class="hover:text-rose-600 cursor-pointer transition-colors">History Lab</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-[10px] font-black uppercase tracking-[0.4em] text-white mb-6">NETWORK</h4>
+                <ul class="text-xs font-bold text-neutral-500 space-y-3 uppercase tracking-widest">
+                    <li class="hover:text-rose-600 cursor-pointer transition-colors">Editorial Policy</li>
+                    <li class="hover:text-rose-600 cursor-pointer transition-colors">Privacy & Security</li>
+                    <li class="hover:text-rose-600 cursor-pointer transition-colors">Media Relations</li>
+                </ul>
+            </div>
+        </div>
+        <div class="mt-20 text-center text-[10px] text-neutral-700 uppercase tracking-[0.5em] font-bold">
+            &copy; 2024 VIKA NEWS GLOBAL MEDIA GROUP • SENSITIVE DATA ENCRYPTION ENABLED
+        </div>
+    </footer>
+
+    <script src="script.js" type="module"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
